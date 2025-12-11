@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InmoPlus | Tu próximo hogar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="logo">InmoPlus</div>
+    <nav class="nav">
+      <a href="#hero">Inicio</a>
+      <a href="#propiedades">Propiedades</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-secondary" href="#contacto">Publicá tu propiedad</a>
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <p class="badge">Tu aliado inmobiliario</p>
+        <h1>Encontrá tu próximo hogar</h1>
+        <p class="lead">Propiedades seleccionadas para que vivas, inviertas o hagas crecer tu negocio.</p>
+        <form id="buscador" class="search-box">
+          <label>
+            <span>Operación</span>
+            <select id="filtro-operacion">
+              <option value="">Todas</option>
+              <option value="Venta">Venta</option>
+              <option value="Alquiler">Alquiler</option>
+            </select>
+          </label>
+          <label>
+            <span>Tipo</span>
+            <select id="filtro-tipo">
+              <option value="">Todos</option>
+              <option value="Casa">Casa</option>
+              <option value="Departamento">Departamento</option>
+              <option value="Local">Local</option>
+              <option value="Oficina">Oficina</option>
+            </select>
+          </label>
+          <label>
+            <span>Ubicación</span>
+            <input id="filtro-ubicacion" type="text" placeholder="Barrio o ciudad">
+          </label>
+          <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="propiedades" class="section">
+      <div class="section-header">
+        <div>
+          <p class="badge">Propiedades destacadas</p>
+          <h2>Elegí entre nuestras opciones</h2>
+        </div>
+        <div class="filters">
+          <button class="chip" data-operacion="">Todas</button>
+          <button class="chip" data-operacion="Venta">Venta</button>
+          <button class="chip" data-operacion="Alquiler">Alquiler</button>
+        </div>
+      </div>
+      <div id="grid-propiedades" class="properties-grid"></div>
+    </section>
+
+    <section id="nosotros" class="section about">
+      <div class="about-text">
+        <p class="badge">Nosotros</p>
+        <h2>Confianza, cercanía y resultados</h2>
+        <p>Somos InmoPlus, una inmobiliaria con foco en la experiencia del cliente. Acompañamos cada operación con asesoramiento integral, análisis de mercado y herramientas digitales que simplifican el proceso.</p>
+      </div>
+      <div class="values">
+        <div class="value-card">
+          <h3>Transparencia</h3>
+          <p>Información clara en cada paso y contratos revisados por expertos.</p>
+        </div>
+        <div class="value-card">
+          <h3>Cercanía</h3>
+          <p>Equipo dedicado para acompañarte desde la primera visita hasta la firma.</p>
+        </div>
+        <div class="value-card">
+          <h3>Innovación</h3>
+          <p>Herramientas digitales para visitas virtuales, seguimiento y documentación.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section contact">
+      <div class="contact-intro">
+        <p class="badge">Contacto</p>
+        <h2>¿Listo para dar el siguiente paso?</h2>
+        <p>Dejanos tu consulta y un asesor se pondrá en contacto para ayudarte.</p>
+      </div>
+      <form id="contacto-form" class="contact-form" novalidate>
+        <div class="form-row">
+          <label>Nombre
+            <input type="text" name="nombre" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Teléfono
+            <input type="tel" name="telefono" required>
+          </label>
+          <label>Tipo de consulta
+            <select name="tipo" required>
+              <option value="">Seleccioná</option>
+              <option value="Comprar">Comprar</option>
+              <option value="Vender">Vender</option>
+              <option value="Alquilar">Alquilar</option>
+            </select>
+          </label>
+        </div>
+        <label>Propiedad de interés
+          <input type="text" name="propiedad" id="propiedad-interes" placeholder="Opcional">
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="4" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Enviar consulta</button>
+          <p id="form-feedback" class="feedback" role="alert"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <h3>InmoPlus</h3>
+      <p>Av. Principal 123, Ciudad</p>
+      <p>Tel: +54 11 5555-0000</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+    </div>
+    <div class="footer-copy">© <span id="year"></span> InmoPlus. Todos los derechos reservados.</div>
+  </footer>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="Cerrar">×</button>
+      <div class="modal-body">
+        <img id="modal-img" alt="Imagen de la propiedad">
+        <div>
+          <p id="modal-operacion" class="badge"></p>
+          <h3 id="modal-title"></h3>
+          <p id="modal-ubicacion" class="muted"></p>
+          <p id="modal-descripcion"></p>
+          <ul id="modal-caracteristicas"></ul>
+          <div class="modal-meta">
+            <span id="modal-precio"></span>
+            <span id="modal-metros"></span>
+            <span id="modal-ambientes"></span>
+          </div>
+          <button id="modal-contacto" class="btn btn-secondary">Quiero más info</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
